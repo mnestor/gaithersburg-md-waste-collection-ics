@@ -23,6 +23,7 @@ ZONE_ID = "zone-z15624"
 OUTPUT_PATH = "docs/gaithersburg-waste-schedule.ics"
 CAL_NAME = "Gaithersburg Trash & Recycling"
 TIMEZONE_ID = "America/New_York"
+EVENT_LENGTH = timedelta(minutes=0)
 
 SCHEDULE_URLS = [
     f"https://us-web.apigw.recyclecoach.com/zone-setup/zone/schedules?project_id={PROJECT_ID}&district_id={DISTRICT_ID}&zone_id={ZONE_ID}",
@@ -105,7 +106,7 @@ def build_ics(schedule_json, type_map):
                     dtstart_dt = datetime.strptime(date_str, "%Y-%m-%d").replace(
                         hour=int(hh), minute=int(mm), second=int(ss)
                     )
-                    dtend_dt = dtstart_dt + timedelta(hours=1)
+                    dtend_dt = dtstart_dt + EVENT_LENGTH
                     dtstart = dtstart_dt.strftime("%Y%m%dT%H%M%S")
                     dtend = dtend_dt.strftime("%Y%m%dT%H%M%S")
                     uid = f"{date_compact}-{cid}@gaithersburg-waste-mirror"
